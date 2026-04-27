@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Roadmap del Vendedor — BBI Company</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface2: #181818;
+      --border: #222222;
+      --gold: #c9a84c;
+      --gold-light: #f0c96e;
+      --iron: #7a8fa6;
+      --green: #2ecc71;
+      --red: #e74c3c;
+      --text: #f0f0f0;
+      --muted: #666;
+      --accent: #c9a84c;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .hero {
+      background: linear-gradient(160deg, #0a0a0a 0%, #111 40%, #0d0d0d 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 32px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -80px; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(201,168,76,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 8vw, 88px);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-light);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 20px;
+      font-weight: 400;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .hero-amount {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      padding: 12px 28px;
+      border-radius: 4px;
+    }
+
+    .hero-amount .from { font-size: 22px; color: var(--muted); font-weight: 300; }
+    .hero-amount .arrow { font-size: 18px; color: var(--gold); }
+    .hero-amount .to { font-size: 28px; color: var(--gold-light); font-weight: 700; }
+
+    /* LAYOUT */
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* INTRO */
+    .intro-section {
+      padding: 56px 0 0;
+    }
+
+    .intro-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--gold);
+      padding: 28px 32px;
+      border-radius: 4px;
+      font-size: 15px;
+      line-height: 1.8;
+      color: #bbb;
+    }
+
+    .intro-box strong { color: var(--text); }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 13px;
+      letter-spacing: 5px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* STAGES */
+    .stages {
+      padding: 56px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 0;
+      position: relative;
+    }
+
+    .stage:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      left: 89px;
+      top: 72px;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--border), transparent);
+    }
+
+    .stage-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 4px;
+      padding-bottom: 48px;
+    }
+
+    .stage-dot {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      border: 2px solid var(--border);
+      background: var(--bg);
+    }
+
+    .stage-dot.s1 { border-color: var(--iron); background: rgba(122,143,166,0.1); }
+    .stage-dot.s2 { border-color: #5a8a5a; background: rgba(46,204,113,0.08); }
+    .stage-dot.s3 { border-color: #8a6a1a; background: rgba(201,168,76,0.1); }
+    .stage-dot.s4 { border-color: var(--gold); background: rgba(201,168,76,0.15); }
+    .stage-dot.s5 { border-color: var(--gold-light); background: rgba(240,201,110,0.2); }
+
+    .stage-week {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .stage-content {
+      padding: 0 0 48px 32px;
+      border-left: none;
+    }
+
+    .stage-header {
+      margin-bottom: 16px;
+    }
+
+    .stage-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 2px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+
+    .tag-iron { background: rgba(122,143,166,0.15); color: var(--iron); }
+    .tag-green { background: rgba(46,204,113,0.12); color: #2ecc71; }
+    .tag-gold { background: rgba(201,168,76,0.12); color: var(--gold); }
+    .tag-gold2 { background: rgba(201,168,76,0.18); color: var(--gold-light); }
+    .tag-apex { background: rgba(240,201,110,0.2); color: var(--gold-light); border: 1px solid rgba(240,201,110,0.3); }
+
+    .stage-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 1px;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px 24px;
+      margin-bottom: 12px;
+    }
+
+    .stage-card p {
+      font-size: 14px;
+      color: #aaa;
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .stage-card p:last-child { margin-bottom: 0; }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #ccc;
+      line-height: 1.5;
+    }
+
+    .checklist li .check {
+      width: 18px; height: 18px;
+      border: 1.5px solid var(--border);
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .checklist li .check.done { background: rgba(46,204,113,0.15); border-color: #2ecc71; color: #2ecc71; font-size: 10px; }
+
+    .metric-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .metric {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .metric .val {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+
+    .metric .lbl {
+      font-size: 10px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    .tip-box {
+      background: rgba(201,168,76,0.05);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 4px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #bba;
+      line-height: 1.65;
+      margin-top: 12px;
+    }
+
+    .tip-box strong { color: var(--gold); }
+
+    .milestone-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 13px;
+      color: var(--gold-light);
+      font-weight: 600;
+      margin-top: 14px;
+    }
+
+    /* RULES SECTION */
+    .rules-section {
+      padding: 0 0 56px;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .rule-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 22px;
+    }
+
+    .rule-card .rule-icon { font-size: 22px; margin-bottom: 10px; }
+    .rule-card .rule-title { font-size: 13px; font-weight: 700; color: #ddd; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .rule-card .rule-desc { font-size: 12.5px; color: #888; line-height: 1.6; }
+    .rule-card .rule-desc strong { color: #bbb; }
+
+    /* FINAL CTA */
+    .cta-section {
+      padding: 0 0 72px;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, rgba(201,168,76,0.03) 100%);
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 8px;
+      padding: 48px 40px;
+      text-align: center;
+    }
+
+    .cta-box h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 42px;
+      color: #fff;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .cta-box p {
+      font-size: 15px;
+      color: #999;
+      line-height: 1.7;
+      max-width: 480px;
+      margin: 0 auto 28px;
+    }
+
+    .cta-steps {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .cta-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cta-step .num {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18px;
+      color: var(--gold);
+    }
+
+    .cta-step .txt {
+      font-size: 12px;
+      color: #888;
+      text-align: center;
+      max-width: 100px;
+      line-height: 1.4;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 32px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer strong { color: var(--gold); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero > * { animation: fadeUp 0.6s ease both; }
+    .hero .hero-label { animation-delay: 0.1s; }
+    .hero h1 { animation-delay: 0.2s; }
+    .hero .hero-sub { animation-delay: 0.3s; }
+    .hero .hero-amount { animation-delay: 0.4s; }
+
+    @media (max-width: 640px) {
+      .stage { grid-template-columns: 72px 1fr; }
+      .stage:not(:last-child)::after { left: 34px; }
+      .stage-left { padding-bottom: 32px; }
+      .stage-content { padding: 0 0 32px 20px; }
+      .metric-row { grid-template-columns: 1fr 1fr; }
+      .rules-grid { grid-template-columns: 1fr; }
+      .cta-steps { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-label">BBI Company · Guía del Vendedor</div>
+    <h1>Tu camino<br>de <span>$0 a $1.500</span></h1>
+    <p class="hero-sub">Esto no es teoría. Es el paso a paso exacto de lo que hacen los vendedores que despegan en BBI.</p>
+    <div class="hero-amount">
+      <span class="from">⚔️ Iron $0</span>
+      <span class="arrow">→</span>
+      <span class="to">🥇 Gold $1.500</span>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- INTRO -->
+    <div class="intro-section">
+      <div class="intro-box">
+        <strong>No existen atajos, pero sí existe un camino probado.</strong><br><br>
+        Cada vendedor que hoy factura más de $3.000 en BBI pasó por esta etapa. La diferencia entre los que arrancan y los que facturan está en una sola cosa: <strong>consistencia diaria en las acciones correctas.</strong><br><br>
+        Seguí este roadmap al pie de la letra durante 60 días y el resultado va a hablar solo.
+      </div>
+    </div>
+
+    <!-- STAGES -->
+    <div class="stages" style="padding-top:56px;">
+      <div class="section-title">Las etapas</div>
+
+      <!-- ETAPA 1 -->
+      <div class="stage">
+        <div class="stage-left">
+          <div class="stage-dot s1">📚</div>
+          <div class="stage-week">Semana 1</div>
+        </div>
+        <div class="stage-content">
+          <div class="stage-header">
+            <span class="stage-tag tag-iron">Arranque</span>
+            <div class="stage-title">Entendé el juego antes de jugar</div>
+          </div>
+          <div class="stage-card">
+            <p>Los vendedores que fracasan en BBI son los que arrancan a operar sin entender cómo funciona el sistema. No improvises. Esta semana es de base.</p>
+            <ul class="checklist">
+              <li><div class="check">□</div> Leé el canal <strong>#reglas-y-sistema</strong> completo — sin excusas</li>
+              <li><div class="check">□</div> Revisá <strong>#rangos-y-beneficios</strong> — entendé cómo se calculan tus comisiones</li>
+              <li><div class="check">□</div> Descargá las herramientas de <strong>#herramientas-de-ventas</strong></li>
+              <li><div class="check">□</div> Leé todas las <strong>#capacitaciones</strong></li>
+              <li><div class="check">□</div> Confirmale a tu líder que leíste todo y estás listo para arrancar</li>
+            </ul>
+          </div>
+          <div class="tip-box">
+            <strong>Regla de oro:</strong> Nunca digas "no sabía". La información está. Tu trabajo es buscarla antes de preguntar.
+          </div>
+        </div>
+      </div>
+
+      <!-- ETAPA 2 -->
+      <div class="stage">
+        <div class="stage-left">
+          <div class="stage-dot s2">⚡</div>
+          <div class="stage-week">Semana 2</div>
+        </div>
+        <div class="stage-content">
+          <div class="stage-header">
+            <span class="stage-tag tag-green">Acción</span>
+            <div class="stage-title">120 acciones. Todos los días. Sin excusas.</div>
+          </div>
+          <div class="stage-card">
+            <p>Acá empieza el trabajo real. Tu única métrica en esta etapa es consistencia. No importa si no vendiste aún — importa que estés ejecutando bien.</p>
+            <ul class="checklist">
+              <li><div class="check">□</div> <strong>120 acciones diarias</strong> mínimas (mensajes, guardados, comentarios)</li>
+              <li><div class="check">□</div> Trabajá de <strong>lunes a viernes 8:30 a 17hs</strong></li>
+              <li><div class="check">□</div> Guardados con carpeta del día — sin esto no cuenta</li>
+              <li><div class="check">□</div> Posteos en el horario del calendario. Fuera de horario queda para el día siguiente</li>
+              <li><div class="check">□</div> Nada de spam. Mensajes y comentarios con criterio</li>
+            </ul>
+          </div>
+          <div class="metric-row">
+            <div class="metric">
+              <div class="val">120</div>
+              <div class="lbl">Acciones mínimas / día</div>
+            </div>
+            <div class="metric">
+              <div class="val">5</div>
+              <div class="lbl">Días hábiles / semana</div>
+            </div>
+            <div class="metric">
+              <div class="val">0</div>
+              <div class="lbl">Strikes buscados</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ETAPA 3 -->
+      <div class="stage">
+        <div class="stage-left">
+          <div class="stage-dot s3">💰</div>
+          <div class="stage-week">Semanas 3-4</div>
+        </div>
+        <div class="stage-content">
+          <div class="stage-header">
+            <span class="stage-tag tag-gold">Primera venta</span>
+            <div class="stage-title">Tu primera venta cambia todo</div>
+          </div>
+          <div class="stage-card">
+            <p>No arranques esperando que el cliente te compre — arrancá entendiendo qué le duele y por qué BBI le resuelve ese dolor. La venta es consecuencia de la conversación, no del pitch.</p>
+            <ul class="checklist">
+              <li><div class="check">□</div> Cargá cada venta en <strong>app.bbicompany.agency/tablero</strong> inmediatamente</li>
+              <li><div class="check">□</div> Verificá métodos de pago vigentes en <strong>bbicompany.agency</strong> antes de cerrar</li>
+              <li><div class="check">□</div> Publicá tu primera venta en <strong>#primeros-clientes-ventas</strong></li>
+              <li><div class="check">□</div> Consultá cualquier duda de pagos con <strong>Agustina</strong></li>
+            </ul>
+          </div>
+          <div class="milestone-badge">🏅 Primera venta = primer paso al ranking</div>
+          <div class="tip-box" style="margin-top:12px;">
+            <strong>Importante:</strong> Si enviás datos de método de pago desactualizado, BBI no se hace responsable. Verificá siempre en el sitio.
+          </div>
+        </div>
+      </div>
+
+      <!-- ETAPA 4 -->
+      <div class="stage">
+        <div class="stage-left">
+          <div class="stage-dot s4">📈</div>
+          <div class="stage-week">Mes 2</div>
+        </div>
+        <div class="stage-content">
+          <div class="stage-header">
+            <span class="stage-tag tag-gold2">Consistencia</span>
+            <div class="stage-title">De venta esporádica a flujo constante</div>
+          </div>
+          <div class="stage-card">
+            <p>El mes 2 es donde se separan los que siguen de los que abandonan. No es talento — es repetición del sistema que ya funciona. Tu objetivo es llegar a <strong>$500+ en el mes</strong> para estar dentro del radar del ranking.</p>
+            <ul class="checklist">
+              <li><div class="check">□</div> Mantené las 120 acciones diarias — no hay semana fácil</li>
+              <li><div class="check">□</div> Revisá tu progreso con tu líder cada semana</li>
+              <li><div class="check">□</div> Mirá el <strong>#ranking-semanal</strong> todos los lunes — benchmarkeate con los mejores</li>
+              <li><div class="check">□</div> Si tenés dudas técnicas, comunicate por tu canal de equipo antes que por WhatsApp</li>
+            </ul>
+          </div>
+          <div class="metric-row">
+            <div class="metric">
+              <div class="val">$500</div>
+              <div class="lbl">Objetivo mes 2</div>
+            </div>
+            <div class="metric">
+              <div class="val">20%</div>
+              <div class="lbl">Comisión Iron</div>
+            </div>
+            <div class="metric">
+              <div class="val">$100</div>
+              <div class="lbl">Comisión mínima a facturar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ETAPA 5 -->
+      <div class="stage">
+        <div class="stage-left">
+          <div class="stage-dot s5">👑</div>
+          <div class="stage-week">Hito</div>
+        </div>
+        <div class="stage-content">
+          <div class="stage-header">
+            <span class="stage-tag tag-apex">🥇 Gold desbloqueado</span>
+            <div class="stage-title">$1.200 — $1.500: ya sos otra cosa</div>
+          </div>
+          <div class="stage-card">
+            <p>Cuando cruzás <strong>$1.200 de promedio histórico</strong>, dejás Iron y entrás en Gold. Tu comisión sube al 25%, accedés a una cuenta verificada extra y tu perfil dentro de BBI cambia.</p>
+            <p>El objetivo de este roadmap no es solo llegar a $1.500 — es construir el hábito que te va a llevar a $3.000 y más adelante.</p>
+            <ul class="checklist">
+              <li><div class="check done">✓</div> Promedio histórico supera los $1.200 → subís a Gold automáticamente</li>
+              <li><div class="check done">✓</div> Comisión: <strong>25% sobre toda tu facturación del mes</strong></li>
+              <li><div class="check done">✓</div> Acceso a cuenta verificada adicional</li>
+              <li><div class="check done">✓</div> Flexibilidad horaria (presencial con más autonomía)</li>
+            </ul>
+          </div>
+          <div class="milestone-badge">🚀 Siguiente objetivo: $3.000 → Diamond</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- REGLAS CLAVE -->
+    <div class="rules-section">
+      <div class="section-title">Reglas que no se negocian</div>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="rule-icon">⚠️</div>
+          <div class="rule-title">Strikes y multas</div>
+          <div class="rule-desc">Se resetean mensualmente pero al 4to strike hay multa descontada en tu liquidación. <strong>Tu líder responde por vos si no podés pagar.</strong></div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon">🚫</div>
+          <div class="rule-title">Tolerancia cero</div>
+          <div class="rule-desc"><strong>Vender por fuera de BBI</strong> o revelar información confidencial es expulsión directa. Sin segunda oportunidad.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon">📋</div>
+          <div class="rule-title">Auditoría diaria</div>
+          <div class="rule-desc">Auditoría controla tus acciones de <strong>lunes a viernes 8:30 a 17hs</strong>, incluyendo feriados. 2 días sin actividad sin avisar = cierre de cuenta.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-icon">💬</div>
+          <div class="rule-title">Discord vs WhatsApp</div>
+          <div class="rule-desc"><strong>WhatsApp</strong> = urgente y diario. <strong>Discord</strong> = permanente, lo que tiene que quedar registrado. Usá bien cada uno.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA FINAL -->
+    <div class="cta-section">
+      <div class="cta-box">
+        <h2>Ahora depende de vos</h2>
+        <p>El sistema está diseñado para que funciones. La información está. Los líderes están. Lo único que BBI no puede darte es la decisión de arrancar.</p>
+        <div class="cta-steps">
+          <div class="cta-step">
+            <div class="num">1</div>
+            <div class="txt">Leé todos los canales de bienvenida</div>
+          </div>
+          <div class="cta-step">
+            <div class="num">2</div>
+            <div class="txt">Confirmale a tu líder que estás listo</div>
+          </div>
+          <div class="cta-step">
+            <div class="num">3</div>
+            <div class="txt">120 acciones desde el primer día</div>
+          </div>
+          <div class="cta-step">
+            <div class="num">4</div>
+            <div class="txt">Primera venta al canal #primeros-clientes</div>
+          </div>
+          <div class="cta-step">
+            <div class="num">5</div>
+            <div class="txt">Consistencia hasta los $1.500</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <strong>BBI Company</strong> · bbicompany.agency · Documento interno — no distribuir fuera del equipo
+  </footer>
+
+</body>
+</html>
